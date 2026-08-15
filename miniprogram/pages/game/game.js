@@ -42,6 +42,7 @@ new Page({
     reviewInfo: {},
     targetOpenid: "",
     avatarInfo: {},
+    playerCount: 0,
   },
 
   onAuthReady: function () {
@@ -100,7 +101,7 @@ new Page({
 
     const onPlayerChange = (snapshot) => {
       const openids = snapshot.docs.map((player) => player.openid);
-      this.setData({ players: openids });
+      this.setData({ players: openids, playerCount: openids.length });
 
       if (!openids.includes(this.data.openid)) {
         wx.showModal({
